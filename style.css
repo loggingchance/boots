@@ -22,3 +22,18 @@ article h3{font-size:clamp(1.26rem,2.3vw,1.53rem);line-height:1.2;text-wrap:bala
 .field-photo.is-small{max-inline-size:30rem}
 .rescue{margin-block:2rem}
 @media(max-width:520px){.hero h1{font-size:clamp(2.4rem,9.7vw,3.15rem)}.field-photo.is-portrait{display:block;max-inline-size:25rem}.field-photo.is-portrait figcaption{padding:.15rem .15rem .2rem}}
+
+/* Reflow, reading measure, and focus contrast. */
+.sr, .skip:not(:focus) {
+  position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+  overflow:hidden; white-space:nowrap; clip-path:inset(50%); border:0;
+}
+.skip:focus {
+  position:absolute; top:.5rem; left:.5rem; z-index:10;
+  background:#fff; color:var(--navy); padding:.6rem .9rem; font:600 1rem/1.2 system-ui;
+}
+.layout > * {min-width:0}
+.hero figcaption {color:#d9d2c3}
+.bar :focus-visible, .hero :focus-visible, footer :focus-visible {outline-color:var(--gold)}
+article > :is(p,h2,h3,.summary) {max-inline-size:35rem}
+@media print {.hero figcaption {color:#222}}
